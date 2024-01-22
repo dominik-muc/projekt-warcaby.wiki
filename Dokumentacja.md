@@ -29,12 +29,12 @@ d) yk - współrzędna y końcowa.
 ###
 5. `bool isOpponentPiece(int row, int column)` - sprawdza, czy na podanym polu znajduje się figura przeciwnika.
 ###
-6. `bool isCaptureLegal` funkcja bedzie zmieniana
-###
-7. `bool isCapturePossible(int row, int column, int rowModifier)` - funkcja potrzebna do sprawdzenia, czy jest możliwe jakiekolwiek bicie w danej rundzie przez aktualnego gracza.  
+6. `bool isCapturePossible(int row, int column, int rowModifier)` - funkcja potrzebna do sprawdzenia, czy jest możliwe jakiekolwiek bicie w danej rundzie przez aktualnego gracza.  
 Parametry:  
 a) row, column - rząd, kolumna,  
 b) rowModifier - dla białych pionków -1 (ponieważ mogą iść tylko w górę, więc współrzędna x musi być mniejsza), dla czarnych 1.
+###
+7. `bool isCaptureLegal(int xp, int yp, int xk, int yk, int pawn, int pawn2, int color_to_capture, int rowModifier)` - służy sprawdzeniu, czy w podanym przez gracza ruchu jest możliwe zbicie przeciwnej figury.
 ###
 8. `std::array<int, 8> piece_counts = {12, 12}` - ilość białych i czarnych figur.
 ###
@@ -62,7 +62,7 @@ b) rowModifier - dla białych pionków -1 (ponieważ mogą iść tylko w górę,
 ###
 7. `void open_win_screen(GameState winner)` - wyświetla ekran z informacją o zwyciężcy.
 ###
-8. `const char* piece_art[5][3]` - 
+8. `const char* piece_art[5][3]` - tablica zawierająca tekstową reprezentację bierek.
 ###
 9. `std::queue<std::string> messages` - kolejka przechowująca komunikaty do wyświetlenia.
 ###
@@ -94,4 +94,26 @@ b) rowModifier - dla białych pionków -1 (ponieważ mogą iść tylko w górę,
 6. `std::string message` - przechowuje wiadomość do wyświetlenia.
 ###
 7. `std::array<int, 2> select_square()` - pobiera od użytkownika wybrany kwadrat na planszy.
+###
+## bot.h
+1. `int pieces_diff(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - ocenia bilans pionków na podanej planszy.
+###
+2. `int center_control(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - oblicza, ile pionków danego koloru znajduje się w 8 centralnych polach planszy.
+###
+3. `int last_line_defense(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - oblicza, ile pól w ostatniej linii jest bronionych dla danego koloru pionków.
+###
+4. `int uncapturable_pieces(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - oblicza liczbę figur na krańcach planszy oraz te, które tworzą trójkątny układ na planszy.
+###
+5. `int evaluate(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - ocenia pozycję na planszy dla danego koloru pionków na podstawie różnych atrybutów. 
+###
+6. `pair < bool, std::array<std::array<int, 8>, 8> >  is_move_legal(int xp, int yp, int xk, int yk, Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard, bool captured_before)` - zmodyfikowana na potrzeby bota funkcja isMoveLegal z klasy Game.
+###
+7. `vector < std::array<std::array<int, 8>, 8> > legal_moves_generator(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - generuje wszystkie prawidłowe posunięcia w danej pozycji dla gracza o określonnym kolorze.
+###
+8. `int min_max(int depth, Symbol current_move, bool isMaximizing, std::array<std::array<int, 8>, 8> currentBoard)` - służy ocenieniu pozycji na planszy.  
+Parametry:  
+a) int depth - głębokość rekurencji algorytmu minmax,  
+b) bool isMaximizing - określa, czy obecnie oceniana jest sytuacja, w której gracz maksymalizujący (true) lub minimalizujący (false) wykonuje ruch.
+###
+9. `std::array<std::array<int, 8>, 8> Bot::move(Symbol current_move, std::array<std::array<int, 8>, 8> currentBoard)` - znajduje najlepszy ruch dla danego gracza.
 ###
