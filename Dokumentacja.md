@@ -25,7 +25,7 @@ b) xy - współrzędna y początkowa,
 c) xk - współrzędna x końcowa,  
 d) yk - współrzędna y końcowa.  
 ###
-4. `std::array<std::array<int, 8>, 8> getBoard()`
+4. `std::array<std::array<int, 8>, 8> getBoard()` - odkrywa board.getBoard dla innych rendererów.
 ###
 5. `bool isOpponentPiece(int row, int column)` - sprawdza, czy na podanym polu znajduje się figura przeciwnika.
 ###
@@ -68,7 +68,7 @@ b) rowModifier - dla białych pionków -1 (ponieważ mogą iść tylko w górę,
 ###
 10. `WINDOW* board_win` - okno do renderowania planszy.
 ###
-11. `WINDOW* text_win` - okno do renderowania tekstu
+11. `WINDOW* text_win` - okno do renderowania tekstu.
 ###
 12. `WINDOW* open_popup(int x, int y, int size_x, int size_y)` - otwiera popup na określonych współrzędnych i o określonym rozmiarze.
 ###
